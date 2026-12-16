@@ -13,7 +13,7 @@
         <TextBlock Text="Тип задачи:" Margin="0,0,0,4"/>
         <ComboBox x:Name="TaskTypeComboBox" Margin="0,0,0,10">
             <ComboBoxItem Content="Обычная" IsSelected="True"/>
-            <!-- Допиши пункт для повторяющейся задачи -->
+            <ComboBoxItem Content="Повторяющаяся"/>
         </ComboBox>
 
         <TextBlock Text="Название:" Margin="0,0,0,4"/>
@@ -29,13 +29,14 @@
         <TextBlock Text="Приоритет:" Margin="0,0,0,4"/>
         <ComboBox x:Name="PriorityComboBox" Margin="0,0,0,16">
             <ComboBoxItem Content="Низкий"/>
-            <!-- Допиши Средний (с IsSelected="True") и Высокий -->
+            <ComboBoxItem Content="Средний" IsSelected="True"/>
+            <ComboBoxItem Content="Высокий"/>
+       
         </ComboBox>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="SaveButton" Content="Сохранить" IsDefault="True"
-                    Padding="14,5" Margin="0,0,8,0"/>
-            <!-- Допиши кнопку CancelButton с IsCancel="True" -->
+            <Button x:Name="SaveButton" Content="Сохранить" IsDefault="True" Padding="14,5" Margin="0,0,8,0"/>
+            <Button x:Name="CancelButton" Content="Отменить" IsCancel="True" Padding="14,5" Margin="0,0,8,0"/>
         </StackPanel>
     </StackPanel>
 </Window>
