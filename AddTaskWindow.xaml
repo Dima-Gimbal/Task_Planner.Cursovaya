@@ -1,0 +1,41 @@
+﻿<Window x:Class="Task_Planner.Cursovaya.AddTaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Task_Planner.Cursovaya"
+        mc:Ignorable="d"
+               Title="Новая задача"
+        Width="400" SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="16">
+        <TextBlock Text="Тип задачи:" Margin="0,0,0,4"/>
+        <ComboBox x:Name="TaskTypeComboBox" Margin="0,0,0,10">
+            <ComboBoxItem Content="Обычная" IsSelected="True"/>
+            <!-- Допиши пункт для повторяющейся задачи -->
+        </ComboBox>
+
+        <TextBlock Text="Название:" Margin="0,0,0,4"/>
+        <TextBox x:Name="TitleTextBox" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Описание:" Margin="0,0,0,4"/>
+        <TextBox x:Name="DescriptionTextBox" Height="70"
+                 AcceptsReturn="True" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Срок:" Margin="0,0,0,4"/>
+        <DatePicker x:Name="DueDatePicker" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Приоритет:" Margin="0,0,0,4"/>
+        <ComboBox x:Name="PriorityComboBox" Margin="0,0,0,16">
+            <ComboBoxItem Content="Низкий"/>
+            <!-- Допиши Средний (с IsSelected="True") и Высокий -->
+        </ComboBox>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="SaveButton" Content="Сохранить" IsDefault="True"
+                    Padding="14,5" Margin="0,0,8,0"/>
+            <!-- Допиши кнопку CancelButton с IsCancel="True" -->
+        </StackPanel>
+    </StackPanel>
+</Window>
