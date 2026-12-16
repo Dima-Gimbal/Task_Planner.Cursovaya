@@ -6,7 +6,14 @@ using System.Threading.Tasks;
 
 namespace Task_Planner.Cursovaya
 {
-     public class SimpleTask : TaskBase
+    public class SimpleTask : TaskBase
     {
+        public override string TaskTypeDisplay => "Обычная";
+
+        public override void ToggleStatus()
+        {
+           IsCompleted = !IsCompleted;
+        }
     }
 }
+
