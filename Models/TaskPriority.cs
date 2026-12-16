@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace Task_Planner.Cursovaya
 {
-    class TaskPriority
+    public enum TaskPriority
     {
+        Low,
+        Medium,
+        High
     }
 }
