@@ -5,8 +5,45 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Task_Planner.Cursovaya"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+                Title="Планировщик задач"
+        Height="500" Width="800"
+        MinHeight="380" MinWidth="620">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="StatusFilterComboBox" Width="140" Margin="0,0,16,0">
+                <ComboBoxItem Content="Все" IsSelected="True"/>
+                <!-- Допиши остальные статусы по образцу -->
+            </ComboBox>
+
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="SortComboBox" Width="150" Margin="0,0,20,0">
+                <!-- Допиши варианты сортировки -->
+            </ComboBox>
+
+            <Button x:Name="SaveButton" Content="Сохранить" Padding="10,4" Margin="0,0,8,0"/>
+            <!-- Допиши кнопку LoadButton -->
+        </StackPanel>
+
+        <ListView x:Name="TasksListView" Grid.Row="1">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Тип" Width="120"
+                                    DisplayMemberBinding="{Binding TaskTypeDisplay}"/>
+                    <!-- Допиши колонки для Title, DueDate, Priority и StatusDisplay -->
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+            <Button x:Name="AddTaskButton" Content="Добавить задачу" Padding="12,5" Margin="0,0,8,0"/>
+            <!-- Допиши ToggleStatusButton и DeleteTaskButton -->
+        </StackPanel>
     </Grid>
 </Window>
