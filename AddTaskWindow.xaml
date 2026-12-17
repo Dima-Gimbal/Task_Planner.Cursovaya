@@ -35,7 +35,7 @@
         </ComboBox>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="SaveButton" Content="Сохранить" IsDefault="True" Padding="14,5" Margin="0,0,8,0"/>
+            <Button x:Name="SaveButton" Content="Сохранить" IsDefault="True" Padding="14,5" Margin="0,0,8,0" Click="SaveButton_Click"/>
             <Button x:Name="CancelButton" Content="Отменить" IsCancel="True" Padding="14,5" Margin="0,0,8,0"/>
         </StackPanel>
     </StackPanel>
