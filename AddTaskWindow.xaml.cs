@@ -28,14 +28,36 @@ namespace Task_Planner.Cursovaya
             InitializeComponent();
             DueDatePicker.SelectedDate = DateTime.Today;
         }
+        private readonly TaskBase? _editingTask;
+
+        public AddTaskWindow(TaskBase taskToEdit) : this()
+        {
+            _editingTask = taskToEdit;
+            Title = "Редактирование задачи";
+            TaskTypeComboBox.SelectedIndex = taskToEdit is RecurringTask ? 1 : 0;
+            TaskTypeComboBox.IsEnabled = false;
+
+            TitleTextBox.Text = taskToEdit.Title;
+            DescriptionTextBox.Text = taskToEdit.Description;
+            DueDatePicker.SelectedDate = taskToEdit.DueDate;
+            PriorityComboBox.SelectedIndex = taskToEdit.Priority switch
+            {
+                TaskPriority.Low => 0,
+                TaskPriority.High => 2,
+                _ => 1
+            };
+        }
+
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                TaskBase task = TaskTypeComboBox.SelectedIndex == 1
-                    ? new RecurringTask()
-                    : new SimpleTask();
+                
+                    TaskBase task = _editingTask ?? (TaskTypeComboBox.SelectedIndex == 1
+                        ? new RecurringTask()
+                        : new SimpleTask());
+
 
                 task.Title = TitleTextBox.Text;
                 task.Description = DescriptionTextBox.Text.Trim();

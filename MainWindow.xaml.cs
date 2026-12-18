@@ -60,6 +60,15 @@ namespace Task_Planner.Cursovaya
             }
 
         }
+        private void TasksListView_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (TasksListView.SelectedItem is not TaskBase selected)
+                return;
+
+            var dialog = new AddTaskWindow(selected) { Owner = this };
+            if (dialog.ShowDialog() == true)
+                RefreshTaskList();
+        }
 
         private void ToggleStatusButton_Click(object sender, RoutedEventArgs e)
         {

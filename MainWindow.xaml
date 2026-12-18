@@ -35,21 +35,21 @@
             <Button x:Name="LoadButton" Content="Загрузить" Padding="10,4" Margin="0,0,8,0" Click="LoadButton_Click"/>
         </StackPanel>
 
-        <ListView x:Name="TasksListView" Grid.Row="1">
+        <ListView x:Name="TasksListView" Grid.Row="1"
+          MouseDoubleClick="TasksListView_MouseDoubleClick">
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="Тип" Width="120"
-                    DisplayMemberBinding="{Binding TaskTypeDisplay}"/>
+                            DisplayMemberBinding="{Binding TaskTypeDisplay}"/>
                     <GridViewColumn Header="Название" Width="250"
-                    DisplayMemberBinding="{Binding Title}"/>
+                            DisplayMemberBinding="{Binding Title}"/>
                     <GridViewColumn Header="Срок" Width="110"
-                    DisplayMemberBinding="{Binding DueDate, StringFormat=dd.MM.yyyy}"/>
+                            DisplayMemberBinding="{Binding DueDate, StringFormat=dd.MM.yyyy}"/>
                     <GridViewColumn Header="Приоритет" Width="110"
-                    DisplayMemberBinding="{Binding Priority}"/>
+                            DisplayMemberBinding="{Binding Priority}"/>
                     <GridViewColumn Header="Статус" Width="120"
-                    DisplayMemberBinding="{Binding StatusDisplay}"/>
+                            DisplayMemberBinding="{Binding StatusDisplay}"/>
                 </GridView>
-
             </ListView.View>
         </ListView>
 
